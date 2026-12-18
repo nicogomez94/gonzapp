@@ -1,3 +1,4 @@
+import { getPreviewListings, previewListings } from './previewListings';
 import axios from 'axios';
 
 const api = axios.create({ baseURL: import.meta.env.VITE_API_URL || '/api' });
@@ -30,9 +31,9 @@ export const authApi = {
 };
 
 export const listingsApi = {
-  getAll: (params) => api.get('/listings', { params }),
+  getAll: (params) => import.meta.env.VITE_PREVIEW_MODE === 'true' ? Promise.resolve({ data: getPreviewListings(params) }) : api.get('/listings', { params }),
   getMine: () => api.get('/listings/mine'),
-  getById: (id) => api.get(`/listings/${id}`),
+  getById: (id) => import.meta.env.VITE_PREVIEW_MODE === 'true' ? Promise.resolve({ data: previewListings.find(item => String(item.id) === String(id)) }) : api.get(`/listings/${id}`),
   uploadImages: (data) => api.post('/listings/images', data),
   create: (data) => api.post('/listings', data),
   update: (id, data) => api.put(`/listings/${id}`, data),

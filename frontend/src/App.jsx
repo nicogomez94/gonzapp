@@ -37,6 +37,7 @@ function Layout({ children, hideFooter }) {
   return (
     <>
       <Navbar />
+      {import.meta.env.VITE_PREVIEW_MODE === 'true' && <div style={{ background: '#fff3cf', color: '#624500', textAlign: 'center', padding: '8px 12px', fontWeight: 700, fontSize: '0.82rem' }}>Vista previa · Publicaciones, vehículos y precios ilustrativos. No hay unidades en venta.</div>}
       {children}
       {!hideFooter && <Footer />}
       <DebugBanner />
