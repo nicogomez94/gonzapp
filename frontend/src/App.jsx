@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { DebugProvider } from './context/DebugContext';
 import { ToastProvider } from './context/ToastContext';
@@ -64,8 +64,9 @@ function ScrollToTop() {
 }
 
 export default function App() {
+  const Router = import.meta.env.VITE_PREVIEW_MODE === 'true' ? HashRouter : BrowserRouter;
   return (
-    <BrowserRouter>
+    <Router>
       <ScrollToTop />
       <DebugProvider>
         <AuthProvider>
@@ -95,6 +96,6 @@ export default function App() {
           </ToastProvider>
         </AuthProvider>
       </DebugProvider>
-    </BrowserRouter>
+    </Router>
   );
 }
